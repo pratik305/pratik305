@@ -1,136 +1,110 @@
-# Hi there, I'm Pratik 👋
+# Hi, I'm Pratik 👋
 
 ## 💼 Data Engineer | Analytics Engineering
 
-**Data Engineer** with 1 year of experience including data engineering responsibilities—automated ETL workflows, pipeline development, and analytics solutions. Built production data pipelines with Databricks and dbt. Actively seeking **Data Engineering** and **Analytics Engineering** opportunities.
+Data Engineer with 1.5+ years of hands-on experience at a retail and manufacturing company running 100+ stores. I own a production MySQL data warehouse, build ETL pipelines across multiple ERP systems, run a data lake, and maintain 15+ Metabase dashboards used by field operations and sales teams. Open to **Data Engineering** and **Analytics Engineering** roles.
 
+## 🏢 Experience
+
+**Data Engineer / Business Data Analyst** — Nuvo Aeon Diamond & Jewellery PVT. LLP, Mumbai
+*Intern Feb 2025 – Aug 2025 · Full-time Aug 2025 – Present*
+
+- Own the `forge` MySQL data warehouse (74+ tables) feeding 15+ Metabase dashboards for field operations and sales reporting
+- Build ETL pipelines that integrate multiple ERP systems (including Oracle) into the central warehouse
+- Lead **DataBank**, a production data lake (~600 GB, 12,000+ source files) on DuckDB and partitioned Parquet over object storage
+- Engineered a PostgreSQL pipeline for the manufacturing division, integrated into Metabase
+- Built store-wise stock health dashboards; fixed join fan-out and inconsistent store-name matching affecting ~28 stores
+- Rebuilt a 17-card sales summary dashboard on a materialized Metabase Model; built attendance dashboards that parse nested JSON form data with `JSON_TABLE` / lateral joins
+- Designed effective-dated assignment tracking so historical attribution survives staff reassignment
+- Built an OCR pipeline (PaddleOCR + Streamlit) to digitize certification reports, and a read-only MCP server over an Oracle database
+- Documented an undocumented manufacturing workflow as a process flowchart to support auditing and to brief internal software developers
 
 ## 🚀 Current Focus
 
-- 🏗️ Building end-to-end data pipelines with **Databricks** and **Delta Lake**
-- 📊 Designing **star schema** data warehouses and **semantic layers**
-- 📈 Creating executive-level dashboards in **Power BI** and **Metabase**
-- 🔧 Implementing **medallion architecture** for data quality and governance
-- 🛠️ Modern data stack: **dbt**, **Snowflake**, **postgreSql**
+- 🏗️ Snowflake data platform project (staging → marts, with dbt)
+- 🤖 Exposing data platforms to AI agents through **MCP** (Model Context Protocol)
+- 📐 Dimensional modeling, semantic layers, and medallion architecture
+- 🔧 Data quality, testing, and CI/CD for pipelines
 
 ## 🛠️ Technical Stack
 
 **Data Engineering**
-- **Platforms:** Databricks, Snowflake, Azure, AWS
-- **Processing:** Apache Spark (PySpark), Delta Lake, dbt (data build tool)
-- **Orchestration:** Airflow, Azure Data Factory
-- **Ingestion:** Airbyte, Fivetran
-- **Modeling:** Star Schema, Kimball methodology, dbt transformations
+- **Platforms:** Databricks, Snowflake, AWS, DigitalOcean
+- **Processing:** PySpark, Delta Lake, DuckDB, Parquet, dbt
+- **Orchestration:** Apache Airflow
+- **Modeling:** Star schema, Kimball methodology, medallion architecture
 
 **Languages & Databases**
-- **Languages:** Python, SQL
-- **Databases:** MySQL, PostgreSQL, MongoDB, Snowflake
-- **Libraries:** Pandas, NumPy, PySpark, yfinance
+- **Languages:** Python (FastAPI, Pydantic), SQL
+- **Databases:** MySQL, PostgreSQL, Oracle, Snowflake
+- **DevOps:** Docker, Terraform, GitHub Actions
 
 **Analytics & Visualization**
-- **BI Tools:** Power BI (DAX, Power Query), Metabase
+- **BI Tools:** Metabase (MBQL, native SQL), Power BI (DAX, Power Query)
 - **Notebooks:** Databricks, Jupyter
+
+**AI / ML**
+- scikit-learn, MLflow, LLM agents (Groq), RAG, PaddleOCR
 
 ## 💡 Featured Projects
 
 ### 🏆 End-to-End Sales Analytics Pipeline
-**Production-grade data engineering project** | [View Project](https://github.com/pratik305/Sales-Analysis-End-To-End)
+[View Project](https://github.com/pratik305/Sales-Analysis-End-To-End)
 
-Built a complete analytics solution processing sales transactions with advanced dimensional modeling:
+Sales analytics solution with a Bronze → Silver → Gold medallion architecture, a star schema with separate fact tables for sales and refunds, a DAX semantic layer, and executive dashboards for revenue, profitability, and operational KPIs.
 
-**Architecture Highlights:**
-- **Medallion Architecture** (Bronze → Silver → Gold layers) for data quality
-- **Star Schema Design** with fact tables for sales transactions and refunds (separate grain)
-- **Semantic Layer** with reusable DAX measures for business metrics
-- **Executive Dashboards** tracking revenue, profitability, and operational KPIs
-
-**Business Impact:**
-- Reduced reporting time from hours to minutes
-- Enabled self-service analytics for stakeholders
-- Established scalable foundation for future analytics needs
-
-**Tech Stack:** Databricks, Delta Lake, PySpark, Power BI, DAX
+**Tech:** Databricks, Delta Lake, PySpark, Power BI, DAX
 
 ---
 
 ### 📊 SaaS Analytics with dbt + Databricks
-**dbt transformation pipeline for SaaS metrics** | [View on GitHub](https://github.com/pratik305/saas_dbt_analytics)
+[View on GitHub](https://github.com/pratik305/saas_dbt_analytics)
 
-dbt project implementing analytics transformations for SaaS business intelligence:
+dbt project for SaaS metrics: staging, intermediate, and mart layers, dbt tests for data integrity, subscription lifecycle tracking, and MRR / ARR logic with incremental models.
 
-**Project Structure:**
-- **Staging Models:** Clean and standardize raw source data
-- **Intermediate Models:** Business logic and entity relationships
-- **Marts:** Final analytics-ready models for reporting
-- **Data Quality:** dbt tests for validation and data integrity
-
-**Key Transformations:**
-- Customer dimension with lifecycle tracking
-- Subscription fact tables with state transitions
-- Revenue metrics (MRR, ARR calculation logic)
-- Incremental models for efficient processing
-
-**Tech Stack:** dbt Core, PostgreSQL, SQL, Jinja templating, Databricks, lakehouse
+**Tech:** dbt Core, PostgreSQL, Databricks, SQL, Jinja
 
 ---
 
 ### 📈 Stock Market Data Lakehouse
-**Financial data pipeline with real-time ingestion** | [View on GitHub](https://github.com/pratik305/stock_finance_lakehouse)
+[View on GitHub](https://github.com/pratik305/stock_finance_lakehouse)
 
-Lakehouse architecture for ingesting, processing, and analyzing stock market data:
+Lakehouse for stock market data: historical and real-time ingestion via yfinance, Delta Lake tables with ACID transactions, time travel, and schema evolution, plus PySpark processing and time-series analysis.
 
-**Architecture:**
-- **Data Ingestion:** Real-time stock data via yfinance API
-- **Storage Layer:** Delta Lake for ACID transactions and time travel
-- **Processing:** PySpark for distributed data processing
-- **Analytics:** Jupyter notebooks for exploratory analysis
-
-**Capabilities:**
-- Historical and real-time stock price ingestion
-- Delta Lake tables with schema evolution support
-- Time-series analysis on stock performance
-- Scalable architecture for multiple ticker symbols
-
-**Tech Stack:** Delta Lake, PySpark, yfinance, Jupyter, Python, Databricks 
+**Tech:** Delta Lake, PySpark, yfinance, Databricks, Jupyter
 
 ---
 
-## 📊 Additional Projects
+### 🤖 Autonomous LLM Agent
+Self-correcting agent that uses a reflection pattern to iteratively refine its output, served through FastAPI and generating Word documents.
 
-### Data Science & ML (Academic/Learning)
+**Tech:** FastAPI, Groq (Llama 3.3 70B), python-docx
+
+## 📊 Additional Projects
 
 <details>
 <summary>Click to expand past projects</summary>
 
-1. **[News Summarization using Transformers](https://github.com/pratik305/News_summarization)**
-   - NLP project using Hugging Face Pegasus model on CNN/Daily Mail dataset
-   - Flask web interface with ROUGE metric evaluation
-
-2. **[Flight Price Prediction - AWS SageMaker](https://github.com/pratik305/sagemaker-flight-prices-prediction)**
-   - ML pipeline deployed on AWS SageMaker with Streamlit frontend
-   - Predicts flight prices based on date, duration, destination, airline
-
-3. **[Global Terrorism Database - EDA](https://github.com/pratik305/LGMVIP-DataScience/blob/main/EDA_on_Terrorism.ipynb)**
-   - Exploratory analysis uncovering patterns in terrorist activities
-   - Data visualization for risk assessment and trend analysis
-
-4. **[Image Classification Android App](https://github.com/pratik305/imageclassification)**
-   - Mobile ML app using pre-trained models for real-time image classification
-   - Supports JPEG/PNG with top-N prediction display
+1. **[News Summarization using Transformers](https://github.com/pratik305/News_summarization)**: Hugging Face Pegasus on CNN/Daily Mail, Flask UI, ROUGE evaluation
+2. **[Flight Price Prediction – AWS SageMaker](https://github.com/pratik305/sagemaker-flight-prices-prediction)**: ML pipeline on SageMaker with a Streamlit frontend
+3. **[Global Terrorism Database – EDA](https://github.com/pratik305/LGMVIP-DataScience/blob/main/EDA_on_Terrorism.ipynb)**: exploratory analysis and visualization
+4. **[Image Classification Android App](https://github.com/pratik305/imageclassification)**: on-device classification with pre-trained models
 
 </details>
 
 ## 🏅 Achievements
 
-- 🥉 **Kaggle Competition:** Top 368 in Rohlik Orders Forecasting Challenge
-- 📝 **Open Source:** [Authored documentation](https://www.codecademy.com/resources/docs/ai/neural-networks/adam-optimization) for Adam optimization algorithm on Codecademy
-- 🎓 **B.Tech in Information Technology** - University of Mumbai
+- 🥉 **Kaggle:** Top 368 in the Rohlik Orders Forecasting Challenge
+- 📝 **Open source:** [Authored Codecademy documentation](https://www.codecademy.com/resources/docs/ai/neural-networks/adam-optimization) for the Adam optimization algorithm
+- 📄 **Publication:** Co-authored "Image Classification Android Application," IJCRT, Oct 2022
+- 🎓 **B.E. in Information Technology**, University of Mumbai (2023)
+- ☁️ **Recent certifications:** Complete MLOps Bootcamp (Udemy, 2026), Generative AI with LLMs (DeepLearning.AI / AWS, 2024)
 
 ## 📫 Let's Connect
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/pratikjadhavlink/)
 [![Kaggle](https://img.shields.io/badge/Kaggle-Profile-20BEFF?style=flat&logo=kaggle)](https://www.kaggle.com/pratik250)
-[![Email](https://img.shields.io/badge/Email-Contact-red?style=flat&logo=gmail)](mailto:pratikjivnajadhav77@example.com)
+[![Email](https://img.shields.io/badge/Email-Contact-red?style=flat&logo=gmail)](mailto:pratikjivanjadhav77@gmail.com)
 
 ---
 
